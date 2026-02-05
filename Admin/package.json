@@ -1,0 +1,84 @@
+{
+  "name": "video-call-admin-app",
+  "version": "1.0.0",
+  "description": "Sheikh Saad Nomani Academy - Admin desktop application for video calling system",
+  "main": "main.js",
+  "homepage": "./",
+  "scripts": {
+    "start": "electron .",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron": "electron .",
+    "electron-dev": "concurrently \"npm run dev\" \"node scripts/start-electron.js\" --kill-others",
+    "build-electron": "npm run build && electron-builder",
+    "build-win": "npm run build && electron-builder --win",
+    "build-mac": "npm run build && electron-builder --mac",
+    "build-linux": "npm run build && electron-builder --linux",
+    "clean": "rimraf dist dist-electron",
+    "build-win-clean": "npm run clean && npm run build && electron-builder --win"
+  },
+  "build": {
+    "appId": "com.videocall.admin",
+    "productName": "Sheikh Saad Nomani Academy Admin",
+    "electronVersion": "26.2.1",
+    "compression": "store",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "dist/**/*",
+      "assets/**/*",
+      "public/logo.png",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/app_icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icon.icns"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "assets/icon.png"
+    }
+  },
+  "dependencies": {
+    "@emotion/react": "^11.11.1",
+    "@emotion/styled": "^11.11.0",
+    "@mui/icons-material": "^5.14.3",
+    "@mui/material": "^5.14.5",
+    "aws-sdk": "^2.1500.0",
+    "axios": "^1.5.0",
+    "date-fns": "^4.1.0",
+    "firebase": "^11.3.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.15.0",
+    "socket.io-client": "^4.7.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.0.4",
+    "concurrently": "^8.2.0",
+    "cross-env": "^10.0.0",
+    "delay-cli": "^2.0.0",
+    "electron": "^26.2.1",
+    "electron-builder": "^24.6.3",
+    "rimraf": "^6.0.1",
+    "vite": "^4.4.9",
+    "vite-plugin-node-polyfills": "^0.24.0",
+    "wait-on": "^7.0.1",
+    "xlsx": "^0.18.5"
+  },
+  "keywords": [
+    "electron",
+    "admin",
+    "desktop"
+  ],
+  "author": "Video Call Team",
+  "license": "MIT"
+}

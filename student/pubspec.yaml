@@ -1,0 +1,65 @@
+name: tarteel_student
+description: Saad Nomani Academy Student App - Video calling platform for Quranic education
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Firebase removed - using REST API backend instead
+  # Removed firebase_core, firebase_auth, cloud_firestore to fix Windows build
+
+  # HTTP client for REST API
+  http: ^1.1.0
+
+  # WebRTC - Updated to latest version for Android compatibility
+  flutter_webrtc: ^0.12.12
+
+  # Socket.IO for signaling - Updated to v3 for EIO v4 support
+  socket_io_client: ^3.0.0
+
+  # State Management
+  provider: ^6.1.1
+
+  # UI
+  cupertino_icons: ^1.0.2
+  google_fonts: ^6.1.0
+  intl: ^0.18.1
+
+  # Utilities
+  shared_preferences: ^2.2.2
+  url_launcher: ^6.2.2
+  permission_handler: ^11.1.0
+  wakelock_plus: ^1.2.8
+  firebase_core: ^2.32.0
+  firebase_messaging: ^14.7.10
+  flutter_local_notifications: ^17.2.1
+
+  # Desktop Window Management (for native Windows experience)
+  window_manager: ^0.3.7
+  screen_retriever: ^0.1.9
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  flutter_launcher_icons: ^0.13.1
+
+flutter:
+  uses-material-design: true
+
+  # App assets
+  assets:
+    - assets/images/
+
+# App Icon Configuration
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/images/logo.png"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/images/logo.png"
